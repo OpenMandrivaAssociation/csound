@@ -1,0 +1,53 @@
+diff -rupN csound-7.0.0.old/CMakeLists.txt csound-7.0.0/CMakeLists.txt
+--- csound-7.0.0.old/CMakeLists.txt	2026-10-31 16:19:09.700532662 +0100
++++ csound-7.0.0/CMakeLists.txt	2026-10-31 16:30:54.099463631 +0100
+@@ -2034,7 +2034,7 @@ if(WIN32 OR NOT IOS OR OSXCROSS_TARGET)
+     install(EXPORT CsoundPackageExports
+         FILE "CsoundTargets.cmake"
+         NAMESPACE "Csound::"
+-        DESTINATION "share/csound"
++        DESTINATION "share/cmake/csound"
+     )
+ endif()
+ 
+@@ -2043,7 +2043,7 @@ if(BUILD_STATIC_LIBRARY AND NOT BARE_MET
+     install(EXPORT CsoundStaticExports
+         FILE "CsoundStaticTargets.cmake"
+         NAMESPACE "Csound::"
+-        DESTINATION "share/csound"
++        DESTINATION "share/cmake/csound"
+     )
+ endif()
+ 
+@@ -2051,10 +2051,10 @@ endif()
+ configure_package_config_file(
+     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/CsoundConfig.cmake.in"
+     "${CMAKE_CURRENT_BINARY_DIR}/CsoundConfig.cmake"
+-    INSTALL_DESTINATION "share/csound"
++    INSTALL_DESTINATION "share/cmake/csound"
+ )
+ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/CsoundConfig.cmake"
+-    DESTINATION "share/csound"
++    DESTINATION "share/cmake/csound"
+ )
+ 
+ # generate and install CsoundConfigVersion.cmake
+@@ -2064,15 +2064,15 @@ write_basic_package_version_file(
+     COMPATIBILITY AnyNewerVersion
+ )
+ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/CsoundConfigVersion.cmake"
+-    DESTINATION "share/csound"
++    DESTINATION "share/cmake/csound"
+ )
+ 
+ # install FindCsound.cmake for projects using Module mode
+ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindCsound.cmake"
+-    DESTINATION "share/csound"
++    DESTINATION "share/cmake/csound"
+ )
+ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules/FindWasmtime.cmake"
+-    DESTINATION "share/csound"
++    DESTINATION "share/cmake/csound"
+ )
+ 
+ # configure and install pkg-config file
